@@ -39,7 +39,7 @@ export function SelectorMapa({
             fillOpacity: 0.9,
           }).addTo(mapa);
         }
-        onSeleccionar("https://google.com" + lat.toFixed(6) + "," + lng.toFixed(6));
+              onSeleccionar("https://google.com" + "/maps/search/" + lat.toFixed(6) + "," + lng.toFixed(6));
       });
     });
 
