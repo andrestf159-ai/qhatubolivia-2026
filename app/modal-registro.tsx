@@ -32,7 +32,7 @@ const PAISES = [
 function Bandera({ iso }: { iso: string }) {
   return (
     <img
-      src={"https://flagcdn.com" + iso + ".png"}
+            src={"https://flagcdn.com" + "/w40/" + iso + ".png"}
       alt={iso}
       className="w-5 h-3.5 object-cover rounded-xs border border-gray-200 shrink-0"
     />
@@ -68,7 +68,7 @@ export function ModalRegistro({
     setCargandoGps(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setMapaUrl("https://google.com" + pos.coords.latitude + "," + pos.coords.longitude);
+        setMapaUrl("https://google.com" + "/maps/search/" + pos.coords.latitude + "," + pos.coords.longitude);
         setCargandoGps(false);
       },
       () => {
