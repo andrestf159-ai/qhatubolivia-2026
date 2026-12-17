@@ -31,7 +31,7 @@ export function DetalleProducto({
         className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col md:flex-row"
       >
         <div className="md:w-1/2 bg-gray-900 flex flex-col justify-between min-h-[280px] max-h-[480px] relative">
-          <div className="flex-1 flex items-center justify-center overflow-hidden relative bg-emerald-50">
+          <div className="flex-1 flex items-center justify-center overflow-hidden relative bg-slate-900">
             {fotoActual.startsWith("data:image") || fotoActual.startsWith("http") ? (
               <img src={fotoActual} alt={producto.titulo} className="w-full h-full object-contain bg-gray-900" />
             ) : (
@@ -80,7 +80,7 @@ export function DetalleProducto({
           <div>
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
-                <span className="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-semibold bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">
                   {producto.categoria}
                 </span>
                 {producto.estado && (
@@ -97,7 +97,7 @@ export function DetalleProducto({
               </button>
             </div>
 
-            <p className="text-3xl font-extrabold text-emerald-700 mt-3">
+            <p className="text-3xl font-extrabold text-slate-900 mt-3">
               {moneda} {producto.precio.toLocaleString("es-BO")}
             </p>
             <h2 className="text-xl font-bold text-gray-900 mt-1">{producto.titulo}</h2>
@@ -111,7 +111,7 @@ export function DetalleProducto({
                   href={producto.mapaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block text-xs font-semibold text-emerald-700 hover:underline"
+                  className="inline-block text-xs font-semibold text-sky-600 hover:underline"
                 >
                   🗺️ Abrir ubicación exacta en Google Maps
                 </a>
@@ -131,10 +131,10 @@ export function DetalleProducto({
           <div className="mt-6 pt-4 border-t border-gray-200 space-y-3">
             <button
               onClick={onVerVendedor}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 cursor-pointer text-left"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-sky-50 border border-gray-200 cursor-pointer text-left"
             >
               <span className="text-sm font-semibold text-gray-800">👤 {producto.vendedor}</span>
-              <span className="text-xs text-emerald-700 font-semibold">Ver perfil →</span>
+              <span className="text-xs text-sky-600 font-semibold">Ver perfil →</span>
             </button>
 
             <a

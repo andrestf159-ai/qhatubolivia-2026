@@ -79,18 +79,18 @@ export function PerfilUsuario({
     <div className="max-w-5xl mx-auto px-4 py-6">
       <button
         onClick={onVolver}
-        className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer"
+        className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-sky-600 cursor-pointer"
       >
         ← Volver al catálogo
       </button>
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden mb-6">
-        <div className="h-28 bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500" />
+        <div className="h-28 bg-gradient-to-r from-slate-900 via-blue-900 to-sky-500" />
         <div className="px-6 pb-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-10 mb-4">
             <div className="flex items-end gap-4">
               <div className="relative">
-                <div className="w-20 h-20 rounded-full bg-amber-400 border-4 border-white shadow-md flex items-center justify-center text-2xl font-extrabold text-emerald-950 overflow-hidden">
+                <div className="w-20 h-20 rounded-full bg-sky-500 border-4 border-white shadow-md flex items-center justify-center text-2xl font-extrabold text-white overflow-hidden">
                   {usuario.fotoUrl ? (
                     <img src={usuario.fotoUrl} alt={usuario.nombre} className="w-full h-full object-cover" />
                   ) : (
@@ -100,7 +100,7 @@ export function PerfilUsuario({
                 {esMiPerfil && (
                   <label
                     title="Cambiar foto de perfil"
-                    className="absolute bottom-0 right-0 bg-emerald-700 hover:bg-emerald-800 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow cursor-pointer border-2 border-white"
+                    className="absolute bottom-0 right-0 bg-slate-900 hover:bg-slate-800 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow cursor-pointer border-2 border-white"
                   >
                     📷
                     <input type="file" accept="image/*" onChange={manejarFotoPerfil} className="hidden" />
@@ -120,7 +120,7 @@ export function PerfilUsuario({
             {esMiPerfil ? (
               <button
                 onClick={onEditarPerfil}
-                className="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-full cursor-pointer self-start sm:self-auto"
+                className="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-full cursor-pointer self-start sm:self-auto"
               >
                 ✏️ Editar perfil
               </button>
@@ -141,12 +141,12 @@ export function PerfilUsuario({
                 href={usuario.mapaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-700 font-semibold hover:underline"
+                className="text-sky-600 font-semibold hover:underline"
               >
                 🗺️ Ver ubicación en Google Maps
               </a>
             )}
-            <span className="sm:ml-auto text-xs bg-emerald-50 text-emerald-800 font-semibold px-3 py-1 rounded-full">
+            <span className="sm:ml-auto text-xs bg-sky-50 text-sky-800 font-semibold px-3 py-1 rounded-full">
               ✅ Teléfono verificado (+{usuario.telefono})
             </span>
           </div>
@@ -156,7 +156,7 @@ export function PerfilUsuario({
           <button
             onClick={() => setPestana("en_venta")}
             className={`py-3 border-b-2 cursor-pointer ${
-              pestana === "en_venta" ? "border-emerald-700 text-emerald-700" : "border-transparent text-gray-500 hover:text-gray-800"
+              pestana === "en_venta" ? "border-sky-500 text-sky-600" : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
             En venta ({enVenta.length})
@@ -164,7 +164,7 @@ export function PerfilUsuario({
           <button
             onClick={() => setPestana("vendidos")}
             className={`py-3 border-b-2 cursor-pointer ${
-              pestana === "vendidos" ? "border-emerald-700 text-emerald-700" : "border-transparent text-gray-500 hover:text-gray-800"
+              pestana === "vendidos" ? "border-sky-500 text-sky-600" : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
             Vendidos ({vendidos.length})
@@ -172,7 +172,7 @@ export function PerfilUsuario({
           <button
             onClick={() => setPestana("valoraciones")}
             className={`py-3 border-b-2 cursor-pointer ${
-              pestana === "valoraciones" ? "border-emerald-700 text-emerald-700" : "border-transparent text-gray-500 hover:text-gray-800"
+              pestana === "valoraciones" ? "border-sky-500 text-sky-600" : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
             Valoraciones (0)
@@ -191,7 +191,7 @@ export function PerfilUsuario({
             {enVenta.map((p) => (
               <div key={p.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
                 <div>
-                  <div className="h-48 bg-emerald-50 flex items-center justify-center text-6xl overflow-hidden">
+                  <div className="h-48 bg-slate-100 flex items-center justify-center text-6xl overflow-hidden">
                     {p.imagen.startsWith("data:image") || p.imagen.startsWith("http") ? (
                       <img src={p.imagen} alt={p.titulo} className="w-full h-full object-cover" />
                     ) : (
@@ -208,7 +208,7 @@ export function PerfilUsuario({
                   <div className="px-4 pb-4 pt-2 border-t border-gray-100 flex gap-2">
                     <button
                       onClick={() => onMarcarVendido(p.id)}
-                      className="flex-1 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-lg cursor-pointer"
+                      className="flex-1 text-xs bg-sky-50 hover:bg-sky-100 text-sky-800 font-semibold py-2 rounded-lg cursor-pointer"
                     >
                       🤝 Marcar vendido
                     </button>
