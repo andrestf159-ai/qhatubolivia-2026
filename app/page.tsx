@@ -188,14 +188,72 @@ export default function Home() {
     setProductos(productos.filter((p) => p.id !== id));
   };
 
-  const filtrados = productos.filter(
-    (p) =>
-      !p.vendido &&
-      p.titulo.toLowerCase().includes(busqueda.toLowerCase()) &&
-      (depto === "Todos" || p.departamento === depto) &&
-      (categoria === "Todas" || p.categoria === categoria) &&
-      (!soloFavoritos || favoritos.includes(p.id))
-  );
+    const [radioKm, setRadioKm] = useState<number | null>(null);
+  const [miUbicacion, setMiUbicacion] = useState<{ lat: number; lng: number } | null>(null);
+
+  const extraerCoords = (url?: string) => {
+    if (!url) return null;
+    const match = url.match(/(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+    return match ? { lat: parseFloat(match[1]), lng: parseFloat(match[2]) } : null;
+  };
+
+  const calcularKm = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLon = ((lon2 - lon1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
+
+  const cambiarRadioKm = (nuevoRadio: number | null) => {
+    if (nuevoRadio === null) {
+      setRadioKm(null);
+      return;
+    }
+    if (miUbicacion) {
+      setRadioKm(nuevoRadio);
+      return;
+    }
+    const coordsPerfil = extraerCoords(usuario?.mapaUrl);
+    if (coordsPerfil) {
+      setMiUbicacion(coordsPerfil);
+      setRadioKm(nuevoRadio);
+      return;
+    }
+    if (!navigator.geolocation) {
+      alert("Tu navegador no soporta GPS.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setMiUbicacion({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setRadioKm(nuevoRadio);
+      },
+      () => {
+        alert("Activa el permiso de ubicación en tu navegador para filtrar por distancia.");
+      }
+    );
+  };
+
+  const filtrados = productos.filter((p) => {
+    if (p.vendido) return false;
+    if (!p.titulo.toLowerCase().includes(busqueda.toLowerCase())) return false;
+    if (depto !== "Todos" && p.departamento !== depto) return false;
+    if (categoria !== "Todas" && p.categoria !== categoria) return false;
+    if (soloFavoritos && !favoritos.includes(p.id)) return false;
+    if (radioKm !== null && miUbicacion) {
+      const coordsProd = extraerCoords(p.mapaUrl);
+      if (!coordsProd) return false;
+      const dist = calcularKm(miUbicacion.lat, miUbicacion.lng, coordsProd.lat, coordsProd.lng);
+      if (dist > radioKm) return false;
+    }
+    return true;
+  });
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800">
@@ -300,6 +358,24 @@ export default function Home() {
                 {d}
               </button>
             ))}
+                    <select
+          value={radioKm ?? ""}
+          onChange={(e) => cambiarRadioKm(e.target.value ? Number(e.target.value) : null)}
+          className={`px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer border ${
+            radioKm !== null
+              ? "bg-amber-400 text-emerald-950 border-amber-500"
+              : "bg-white text-gray-700 border-gray-300"
+          }`}
+        >
+          <option value="">📍 Cualquier distancia</option>
+          <option value="2">📍 Hasta 2 km</option>
+          <option value="5">📍 Hasta 5 km</option>
+          <option value="10">📍 Hasta 10 km</option>
+          <option value="25">📍 Hasta 25 km</option>
+          <option value="50">📍 Hasta 50 km</option>
+          <option value="100">📍 Hasta 100 km</option>
+        </select>
+
           </section>
 
           <section className="max-w-7xl mx-auto px-4 pt-4">
@@ -342,6 +418,8 @@ export default function Home() {
                   const esFav = favoritos.includes(p.id);
                   const nota = p.calificacion ?? 5.0;
                   const numResenas = p.resenas ?? 1;
+                  const coordsP = miUbicacion ? extraerCoords(p.mapaUrl) : null;
+            const distanciaKm = coordsP && miUbicacion ? calcularKm(miUbicacion.lat, miUbicacion.lng, coordsP.lat, coordsP.lng) : null;
                   return (
                     <div
                       key={p.id}
@@ -369,6 +447,11 @@ export default function Home() {
                           <span className="absolute bottom-2.5 left-2.5 bg-white/95 text-gray-900 font-extrabold text-sm px-2.5 py-1 rounded-lg shadow-sm">
                            {p.moneda || "Bs."} {p.precio.toLocaleString("es-BO")}
                           </span>
+                                            {distanciaKm !== null && (
+                    <span className="absolute top-2.5 left-2.5 bg-emerald-800/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                      📍 {distanciaKm < 1 ? `${Math.round(distanciaKm * 1000)} m` : `${distanciaKm.toFixed(1)} km`}
+                    </span>
+                  )}
 
                           <button
                             type="button"
