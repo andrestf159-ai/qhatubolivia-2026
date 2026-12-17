@@ -229,7 +229,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800">
-      <header className="bg-emerald-700 text-white shadow-md">
+      <header className="bg-slate-900 text-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
           <button
             onClick={() => {
@@ -240,7 +240,7 @@ export default function Home() {
             className="flex items-center gap-2 cursor-pointer"
           >
             <span className="text-2xl">🇧🇴</span>
-            <h1 className="text-2xl font-bold">Qhatu<span className="text-amber-300">Bolivia</span></h1>
+            <h1 className="text-2xl font-bold">Qhatu<span className="text-sky-400">Bolivia</span></h1>
           </button>
           <input
             type="text"
@@ -261,21 +261,21 @@ export default function Home() {
               className={`text-sm font-medium px-3 py-2 rounded-full border cursor-pointer flex items-center gap-1.5 ${
                 soloFavoritos
                   ? "bg-rose-500 border-rose-400 text-white"
-                  : "bg-emerald-800 hover:bg-emerald-900 border-emerald-600 text-white"
+                  : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-white"
               }`}
               title="Ver mis favoritos"
             >
               <span>{soloFavoritos ? "❤️" : "🤍"}</span>
               <span className="hidden sm:inline">Favoritos</span>
               {favoritos.length > 0 && (
-                <span className="bg-white text-emerald-900 text-xs font-bold px-1.5 rounded-full">
+                <span className="bg-white text-slate-900 text-xs font-bold px-1.5 rounded-full">
                   {favoritos.length}
                 </span>
               )}
             </button>
             <button
               onClick={() => (usuario ? setPerfilActivo(usuario) : setVerRegistro(true))}
-              className="bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-medium px-4 py-2 rounded-full border border-emerald-600 cursor-pointer flex items-center gap-2"
+              className="bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium px-4 py-2 rounded-full border border-slate-700 cursor-pointer flex items-center gap-2"
             >
               {usuario?.fotoUrl ? (
                 <img src={usuario.fotoUrl} alt={usuario.nombre} className="w-6 h-6 rounded-full object-cover" />
@@ -324,7 +324,7 @@ export default function Home() {
                 key={d}
                 onClick={() => setDepto(d)}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap cursor-pointer ${
-                  depto === d ? "bg-emerald-700 text-white" : "bg-white text-gray-700 border border-gray-200"
+                 depto === d ? "bg-sky-500 text-white" : "bg-slate-200/80 text-slate-700 hover:bg-slate-200"
                 }`}
               >
                 {d}
@@ -335,8 +335,8 @@ export default function Home() {
           onClick={() => setVerFiltroUbicacion(true)}
           className={`px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer border flex items-center gap-1.5 ${
             radioKm !== null
-              ? "bg-blue-50 text-blue-700 border-blue-300"
-              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+       ? "bg-sky-500 text-white border-sky-500"
+       : "bg-slate-200/80 text-slate-700 border-slate-200 hover:bg-slate-200"
           }`}
         >
           <span>📍</span>
@@ -350,21 +350,21 @@ export default function Home() {
           </section>
 
           <section className="max-w-7xl mx-auto px-4 pt-4">
-            <div className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-600 rounded-2xl p-6 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+            <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-sky-500 rounded-2xl p-6 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider bg-amber-400 text-emerald-950 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider bg-slate-700/80 text-sky-200 borde-slate-600 px-2.5 py-1 rounded-full">
                   🇧🇴 Compra y vende en toda Bolivia
                 </span>
                 <h2 className="text-2xl font-extrabold mt-2">
                   ¿Tienes cosas que ya no usas?
                 </h2>
-                <p className="text-emerald-100 text-sm mt-1">
+                <p className="text-sky-100 text-sm mt-1">
                   Publica gratis en segundos y conecta directo por WhatsApp con compradores de tu ciudad.
                 </p>
               </div>
               <button
                 onClick={() => (usuario ? setVerPublicar(true) : setVerRegistro(true))}
-                className="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-3 rounded-full shadow-md cursor-pointer whitespace-nowrap"
+                className="bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-6 py-3 rounded-full shadow-md cursor-pointer whitespace-nowrap"
               >
                 + Vende lo que no usas
               </button>
@@ -419,7 +419,7 @@ export default function Home() {
                            {p.moneda || "Bs."} {p.precio.toLocaleString("es-BO")}
                           </span>
                                             {distanciaKm !== null && (
-                    <span className="absolute top-2.5 left-2.5 bg-emerald-800/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                    <span className="absolute top-2.5 left-2.5 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full">
                       📍 {distanciaKm < 1 ? `${Math.round(distanciaKm * 1000)} m` : `${distanciaKm.toFixed(1)} km`}
                     </span>
                   )}
