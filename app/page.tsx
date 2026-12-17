@@ -7,6 +7,7 @@ import { PerfilUsuario, Producto } from "./perfil-usuario";
 import { DetalleProducto } from "./detalle-producto";
 import { BarraCategorias } from "./barra-categorias";
 import { supabase } from "./supabase";
+import { FiltroUbicacion } from "./filtro-ubicacion";
 
 const PRODUCTOS_INICIALES: Producto[] = [
   {
@@ -187,9 +188,10 @@ export default function Home() {
     await supabase.from("productos").delete().eq("id", id);
     setProductos(productos.filter((p) => p.id !== id));
   };
-
-    const [radioKm, setRadioKm] = useState<number | null>(null);
+  const [radioKm, setRadioKm] = useState<number | null>(null);
   const [miUbicacion, setMiUbicacion] = useState<{ lat: number; lng: number } | null>(null);
+  const [nombreUbicacion, setNombreUbicacion] = useState("");
+  const [verFiltroUbicacion, setVerFiltroUbicacion] = useState(false);
 
   const extraerCoords = (url?: string) => {
     if (!url) return null;
@@ -208,36 +210,6 @@ export default function Home() {
         Math.sin(dLon / 2) *
         Math.sin(dLon / 2);
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  };
-
-  const cambiarRadioKm = (nuevoRadio: number | null) => {
-    if (nuevoRadio === null) {
-      setRadioKm(null);
-      return;
-    }
-    if (miUbicacion) {
-      setRadioKm(nuevoRadio);
-      return;
-    }
-    const coordsPerfil = extraerCoords(usuario?.mapaUrl);
-    if (coordsPerfil) {
-      setMiUbicacion(coordsPerfil);
-      setRadioKm(nuevoRadio);
-      return;
-    }
-    if (!navigator.geolocation) {
-      alert("Tu navegador no soporta GPS.");
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setMiUbicacion({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        setRadioKm(nuevoRadio);
-      },
-      () => {
-        alert("Activa el permiso de ubicación en tu navegador para filtrar por distancia.");
-      }
-    );
   };
 
   const filtrados = productos.filter((p) => {
@@ -358,23 +330,22 @@ export default function Home() {
                 {d}
               </button>
             ))}
-                    <select
-          value={radioKm ?? ""}
-          onChange={(e) => cambiarRadioKm(e.target.value ? Number(e.target.value) : null)}
-          className={`px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer border ${
+        <button
+          type="button"
+          onClick={() => setVerFiltroUbicacion(true)}
+          className={`px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer border flex items-center gap-1.5 ${
             radioKm !== null
-              ? "bg-amber-400 text-emerald-950 border-amber-500"
-              : "bg-white text-gray-700 border-gray-300"
+              ? "bg-blue-50 text-blue-700 border-blue-300"
+              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
           }`}
         >
-          <option value="">📍 Cualquier distancia</option>
-          <option value="2">📍 Hasta 2 km</option>
-          <option value="5">📍 Hasta 5 km</option>
-          <option value="10">📍 Hasta 10 km</option>
-          <option value="25">📍 Hasta 25 km</option>
-          <option value="50">📍 Hasta 50 km</option>
-          <option value="100">📍 Hasta 100 km</option>
-        </select>
+          <span>📍</span>
+          <span>
+            {radioKm !== null
+              ? `${nombreUbicacion || "Mi zona"} · En un radio de ${radioKm} km`
+              : "Ubicación · Todo el país"}
+          </span>
+        </button>
 
           </section>
 
@@ -503,6 +474,19 @@ export default function Home() {
 
       {verRegistro && <ModalRegistro usuario={usuario} onGuardar={guardarUsuario} onCerrar={() => setVerRegistro(false)} />}
       {verPublicar && usuario && <ModalPublicar usuario={usuario} onPublicar={agregarProducto} onCerrar={() => setVerPublicar(false)} />}
+              {verFiltroUbicacion && (
+        <FiltroUbicacion
+          ubicacionActual={miUbicacion}
+          nombreActual={nombreUbicacion}
+          radioActual={radioKm}
+          onAplicar={(ubic, nombre, radio) => {
+            setMiUbicacion(ubic);
+            setNombreUbicacion(nombre);
+            setRadioKm(radio);
+          }}
+          onCerrar={() => setVerFiltroUbicacion(false)}
+        />
+      )}
     </div>
   );
 }
