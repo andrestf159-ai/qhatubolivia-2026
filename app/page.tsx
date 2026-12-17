@@ -70,6 +70,25 @@ export default function Home() {
   const [verPublicar, setVerPublicar] = useState(false);
   const [perfilActivo, setPerfilActivo] = useState<Usuario | null>(null);
   const [productoSeleccionado, setProductoSeleccionado] = useState<Producto | null>(null);
+    useEffect(() => {
+    const hayModalAbierto = Boolean(
+      verRegistro || verPublicar || perfilActivo || productoSeleccionado
+    );
+
+    if (hayModalAbierto && !window.history.state?.modal) {
+      window.history.pushState({ modal: true }, "");
+    }
+
+    const alPulsarAtras = () => {
+      if (productoSeleccionado) setProductoSeleccionado(null);
+      else if (perfilActivo) setPerfilActivo(null);
+      else if (verPublicar) setVerPublicar(false);
+      else if (verRegistro) setVerRegistro(false);
+    };
+
+    window.addEventListener("popstate", alPulsarAtras);
+    return () => window.removeEventListener("popstate", alPulsarAtras);
+  }, [verRegistro, verPublicar, perfilActivo, productoSeleccionado]);
 
   const cargarProductos = async () => {
     const { data } = await supabase
